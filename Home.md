@@ -1,4 +1,4 @@
-WDS ACF Gutenberg Blocks
+WDS ACF Blocks
 ===
 With the advent of Gutenberg in WordPress, Advanced Custom Fields stepped up to help make the process of creating custom blocks easier and faster. This plugin creates a set of custom blocks with basic styles for you to customize in your theme.
 
