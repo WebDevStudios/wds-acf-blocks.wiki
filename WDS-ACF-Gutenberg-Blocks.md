@@ -261,7 +261,7 @@ The Call To Action Block can also do everything the Hero can, except it's shorte
 
 The Carousel Block can do everything the Hero can, plus you can create up to 12 slides in a carousel. 
 
-![Carousel Screenshot](https://dl.dropbox.com/s/jti0ifuwj7lv0qc/Screenshot%202019-04-05%2014.46.43.jpg?dl=0)
+![Carousel](https://d.pr/i/x6Bpl5+)
 
 ### Fifty-Fifty
 
