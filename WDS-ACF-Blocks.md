@@ -47,7 +47,7 @@ A quick screenshot of display options, which come standard with every content bl
 
 ![Display Options](https://d.pr/i/0vfDF6+)
 
-The color picker provides access to a specific set of brand colors, defined at https://github.com/WebDevStudios/wds-acf-gutenberg/blob/master/inc/template-tags.php#L85 and https://github.com/WebDevStudios/wds-acf-gutenberg/blob/master/inc/hooks.php#L368.
+The color picker provides access to a specific set of brand colors, defined at https://github.com/WebDevStudios/wds-acf-blocks/blob/master/inc/template-tags.php#L85 and https://github.com/WebDevStudios/wds-acf-blocks/blob/master/inc/hooks.php#L368.
 
 ### Other Options
 
