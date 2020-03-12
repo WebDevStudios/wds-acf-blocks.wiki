@@ -1,6 +1,6 @@
 If you have the latest version of [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/), then you can take advantage of our ACF Content Blocks system. Content blocks are a great way to visually manage blocks of content throughout your website. 
 
-With ACF 5.8, Gutenberg blocks can be built using Advanced Custom Fields for a shorter route from imagining a block to creating a block. Utilizing ACF the same way we used it in previous versions of wd_s, we can now create Gutenberg blocks with a little bit of PHP combined with ACF’s Field Group builder.
+With ACF 5.8, Gutenberg blocks can be built using Advanced Custom Fields for a shorter route from imagining a block to creating a block.
 
 ## Available Blocks
 
@@ -47,7 +47,7 @@ A quick screenshot of display options, which come standard with every content bl
 
 ![Display Options](https://d.pr/i/0vfDF6+)
 
-The color picker provides access to a specific set of brand colors, defined in `/inc/acf.php` at https://github.com/WebDevStudios/wd_s/blob/master/inc/acf.php#L372 and https://github.com/WebDevStudios/wd_s/blob/master/inc/acf.php#L404.
+The color picker provides access to a specific set of brand colors, defined at https://github.com/WebDevStudios/wds-acf-gutenberg/blob/master/inc/template-tags.php#L85 and https://github.com/WebDevStudios/wds-acf-gutenberg/blob/master/inc/hooks.php#L368.
 
 ### Other Options
 
@@ -55,7 +55,7 @@ A quick screenshot of other options, which come standard with every content bloc
 
 ![Other Options](https://d.pr/i/1Q12ho+)
 
-The Start and End dates allow you to schedule a block to show or to remove, as needed. Driven by the `_s_has_block_expired()` function.
+The Start and End dates allow you to schedule a block to show or to remove, as needed. Driven by the `wds_acf_gutenberg_has_block_expired()` function.
 
 ### Block Width
 By default, blocks will display full width. This can be changed by using the built-in Gutenberg block width options for each block.
@@ -82,12 +82,12 @@ If you’re familiar with creating ACF Field Groups as post meta, you’re 80% o
 
 ### Registering The Block
 
-In your theme (in our case, `/inc/acf-gutenberg.php`), you’ll need to register your block types. We’ll show this example with a single block, but you can see the full file [here].
+In the plugin (in our case, `/inc/hooks.php`), you’ll need to register your block types. We’ll show this example with a single block, but you can see the full file [here].
 
-We’ll be hooking into `acf/init` to start. First, we need to define any specific features our blocks should support. In wd_s, we’re setting our alignment options and enabling the ability to add an anchor to each block.
+We’ll be hooking into `acf/init` to start. First, we need to define any specific features our blocks should support. We’re setting our alignment options and enabling the ability to add an anchor to each block.
 
 ```
-function _s_acf_init() {
+function wds_acf_gutenberg_acf_init() {
 
 	$supports = array(
 		'align'  => array( 'wide', 'full' ),
@@ -98,28 +98,28 @@ function _s_acf_init() {
 	acf_register_block_type(
 		array(
 			'name'            => 'wds-accordion',
-			'title'           => esc_html__( 'Accordion', '_s' ),
-			'description'     => esc_html__( 'A custom set of collapsable accordion items.', '_s' ),
-			'render_callback' => '_s_acf_block_registration_callback',
+			'title'           => esc_html__( 'Accordion', 'wds-acf-gutenberg' ),
+			'description'     => esc_html__( 'A custom set of collapsable accordion items.', 'wds-acf-gutenberg' ),
+			'render_callback' => 'wds_acf_gutenberg_acf_block_registration_callback',
 			'category'        => 'wds-blocks',
 			'keywords'        => array( 'accordion', 'wds' ),
 			'mode'            => 'preview',
-			'enqueue_assets'  => '_s_acf_enqueue_accordion_scripts',
+			'enqueue_assets'  => 'wds_acf_gutenberg_acf_enqueue_accordion_scripts',
 			'align'           => 'wide',
 			'supports'        => $supports,
 		)
 	);
 }
-add_action( 'acf/init', '_s_acf_init' );
+add_action( 'acf/init', 'wds_acf_gutenberg_acf_init' );
 ```
 
-You’ll notice a couple of callbacks in this function: `_s_acf_block_registration_callback` and `_s_acf_enqueue_accordion_scripts`.
+You’ll notice a couple of callbacks in this function: `wds_acf_gutenberg_acf_block_registration_callback` and `wds_acf_gutenberg_acf_enqueue_accordion_scripts`.
 
 You’ll also notice a custom category: **wds-blocks**.
 
 Let’s take a look at how all of this comes together.
 
-#### _s_acf_block_registration_callback
+#### wds_acf_gutenberg_acf_block_registration_callback
 
 This tells WordPress where to find the template file for each of our blocks. Because we don’t want to write the same callback function for every single block, we’re pulling the slug of the block and using it as part of our template file name. That way, we can write this code once and have it work for every block. Just remember to name your block the same way you name your template file!
 
@@ -134,32 +134,37 @@ This function also checks to see if our block is expired. If it is, we bail earl
  * @return void Bail if the block has expired.
  * @author Corey Collins
  */
-function _s_acf_block_registration_callback( $block ) {
+function wds_acf_gutenberg_acf_block_registration_callback( $block ) {
+
 	// Convert the block name into a handy slug.
 	$block_slug = str_replace( 'acf/', '', $block['name'] );
 
+	// Make sure we have fields.
+	$start_date = isset( $block['data']['other_options_start_date'] ) ? $block['data']['other_options_start_date'] : '';
+	$end_date   = isset( $block['data']['other_options_end_date'] ) ? $block['data']['other_options_end_date'] : '';
+
 	// If the block has expired, then bail! But only on the frontend, so we can still see and edit the block in the backend.
-	if ( ! is_admin() && _s_has_block_expired(
+	if ( ! is_admin() && wds_acf_gutenberg_has_block_expired(
 		array(
-			'start_date' => strtotime( $block['data']['other_options_start_date'], true ),
-			'end_date'   => strtotime( $block['data']['other_options_end_date'], true ),
+			'start_date' => strtotime( $start_date, true ),
+			'end_date'   => strtotime( $end_date, true ),
 		)
 	) ) {
 		return;
 	}
 
-	_s_display_expired_block_message();
+	wds_acf_gutenberg_display_expired_block_message();
 
 	// Include our template part.
-	if ( file_exists( get_theme_file_path( '/template-parts/content-blocks/block-' . $block_slug . '.php' ) ) ) {
-		include get_theme_file_path( '/template-parts/content-blocks/block-' . $block_slug . '.php' );
+	if ( file_exists( plugin_dir_path( dirname( __FILE__ ) ) . 'template-parts/content-blocks/block-' . $block_slug . '.php' ) ) {
+		include plugin_dir_path( dirname( __FILE__ ) ) . 'template-parts/content-blocks/block-' . $block_slug . '.php';
 	}
 }
 ```
 
-#### _s_acf_enqueue_accordion_scripts
+#### wds_acf_gutenberg_acf_enqueue_backend_block_styles
 
-We want our blocks to look beautiful on the backend, right? Of course! In this function, we’re loading the CSS file that will drive the styles for our blocks in the editor.
+We want our blocks to look beautiful on the backend, right? Of course! In this function, we’re loading the CSS file that will drive the styles for our blocks in the editor. Since we may need to call our styles and scripts in different places, we're calling helper functions to enqueue our styles and scripts.
 
 ```
 /**
@@ -168,14 +173,41 @@ We want our blocks to look beautiful on the backend, right? Of course! In this f
  * @return void Bail if we're not in the dashboard.
  * @author Corey Collins
  */
-function _s_acf_enqueue_backend_block_styles() {
+function wds_acf_gutenberg_acf_enqueue_backend_block_styles() {
 
 	if ( ! is_admin() ) {
 		return;
 	}
 
-	// Enqueue styles here, eventually. And scripts. Need to look at a good way of enqueuing things smartly on the backend without having to enqueue the whole of project.js, for instance.
-	wp_enqueue_style( 'wds-gutenberg-blocks', get_template_directory_uri() . '/gutenberg-blocks-style.css', array(), '1.0.0' );
+	wds_acf_enqueue_gutenberg_block_scripts();
+	wds_acf_enqueue_gutenberg_block_styles();
+}
+
+/**
+ * Register our scripts and enqueue our main scripts file.
+ *
+ * @author Corey Collins
+ * @since 1.0
+ */
+function wds_acf_enqueue_gutenberg_block_scripts() {
+
+	wp_register_script( 'wds-acf-block-js', plugin_dir_url( dirname( __FILE__ ) ) . 'dist/js/app.min.js', array( 'jquery' ), WDS_ACF_VERSION, true );
+	wp_register_style( 'slick-carousel', plugin_dir_url( dirname( __FILE__ ) ) . 'node_modules/slick-carousel/slick/slick.css', null, '1.8.1' );
+	wp_register_script( 'slick-carousel-js', plugin_dir_url( dirname( __FILE__ ) ) . 'node_modules/slick-carousel/slick/slick.min.js', array( 'jquery', 'wds-acf-block-js' ), '1.8.1', true );
+
+	wp_enqueue_script( 'wds-acf-block-js' );
+}
+
+/**
+ * Register our styles.
+ *
+ * @author Corey Collins
+ * @since 1.0
+ */
+function wds_acf_enqueue_gutenberg_block_styles() {
+
+	wp_register_style( 'wds_acf_gutenberg-style', plugin_dir_url( dirname( __FILE__ ) ) . 'dist/css/style.css', array(), WDS_ACF_VERSION );
+	wp_enqueue_style( 'wds_acf_gutenberg-style' );
 }
 ```
 
@@ -192,24 +224,24 @@ Adding a custom block category is as easy as hooking into `block_categories`. By
  * @return array The updated array of categories.
  * @author Corey Collins
  */
-function _s_add_block_categories( $categories, $post ) {
+function wds_acf_gutenberg_add_block_categories( $categories, $post ) {
 
 	return array_merge(
 		$categories,
 		array(
 			array(
 				'slug'  => 'wds-blocks',
-				'title' => esc_html__( 'WDS Blocks', '_s' ),
+				'title' => esc_html__( 'WDS Blocks', 'wds-acf-gutenberg' ),
 			),
 		)
 	);
 }
-add_filter( 'block_categories', '_s_add_block_categories', 10, 2 );
+add_filter( 'block_categories', 'wds_acf_gutenberg_add_block_categories', 10, 2 );
 ```
 
 #### Additional Helpers
 
-The rest of our `/inc/acf-gutenberg.php` file has some helpers to make our blocks work even more – enqueueing special JS for our carousel, adding our IDs and classes, and checking for block expiration on the backend amongst others. Feel free to check out [the file] to familiarize yourself with what is happening in the background.
+The rest of our `/inc/` files have some helpers to make our blocks work even more – enqueueing special JS for our carousel, adding our IDs and classes, and checking for block expiration on the backend amongst others. Feel free to check then out to familiarize yourself with what is happening in the background.
 
 ## Block Details
 
