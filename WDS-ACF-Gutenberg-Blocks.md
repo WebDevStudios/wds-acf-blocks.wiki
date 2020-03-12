@@ -217,7 +217,7 @@ The rest of our `/inc/acf-gutenberg.php` file has some helpers to make our block
 
 The Accordion Block allows for adding several accordion items to a block to be displayed in a single column. By default, only one accordion item can be opened at a time.
 
-![Accordion](https://dl.dropbox.com/s/ldmtuyz3t7i9s2o/Screenshot%202019-04-05%2014.51.25.jpg?dl=0)
+![Accordion](https://d.pr/i/3Qe9q2+)
 
 ### Call To Action
 
