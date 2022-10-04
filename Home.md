@@ -45,6 +45,10 @@ From the command line, type any of the following to perform an action:
 
 `npm run start` - Automatically handle changes to Global and Block level CSS and JS.
 
+### Building the blocks 
+The build directory for the blocks are ignored and not being tracked by git. 
+Make sure you push the build folder to your site with the help of CD/CI pipelines or manually because the blocks will not work without the build folder.
+
 ## Contributing and Support
 
 Your contributions and [support tickets](https://github.com/WebDevStudios/wds-acf-gutenberg/issues) are welcome. Please see our [guidelines](https://github.com/WebDevStudios/wds-acf-gutenberg/blob/master/.github/CONTRIBUTING.md) before submitting a pull request.
