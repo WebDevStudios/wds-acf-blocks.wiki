@@ -26,7 +26,15 @@ Because the plugin compiles and bundles assets via NPM scripts, basic knowledge 
 
 #### IMPORTANT
 
-This plugin relies entirely on Advanced Custom Fields Pro for WordPress. The Pro version is _required_. Additonally, while the WebDevStudios theme wd*s is \_not* required, it is highly recommended to get started with this plugin.
+This plugin relies entirely on Advanced Custom Fields _Pro_ for WordPress. The Pro version is _required_, along with a version _greater_ than 6.0. Additonally, while the WebDevStudios theme wd*s is \_not* required, it is highly recommended to get started with this plugin.
+
+## Who this plugin is for
+
+It is important to be aware of who this plugin is designed for - this is squarely aimed at developers who want to use it as a starter to scaffold out a lot of blocks _quickly_ for a project. This is ideal for that case, but it is entirely dependant on your ability to build scaffold them all yourself, along with the styling.
+
+This is **not a 'drop in', do-it-all plugin for your next blog** - you'll have to understand PHP, JS, SCSS (and probably a good amount of Tailwind), and a complex build process to use this plugin.
+
+The good news is that this plugin was designed to drastically speed up your workflow, keep your blocks consistent and keep your code DRY. If you're a developer - or a small team of developers - this plugin is for you.
 
 ## Installation
 
