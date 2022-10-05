@@ -1,4 +1,4 @@
-If you have the latest version of [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) - ACF 6.0 is required for this plugin to work correctly - then you can take advantage of our ACF Blocks system. ACF blocks are a great way to visually manage blocks of content throughout your website.
+If you have the latest version of [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) - ACF 6.0+ is required for this plugin to work correctly - then you can take advantage of our ACF Blocks system. ACF blocks are a great way to visually manage blocks of content throughout your website.
 
 ## Available Blocks
 
@@ -12,7 +12,7 @@ If you have the latest version of [Advanced Custom Fields Pro](https://www.advan
 
 ## How the Blocks are defined and registered
 
-The blocks in the WDS ACF Blocks plugin use the new (WordPress 5.8 onwards) `block.json` method of registration. This has been supported since ACF 6.0. Learn more details around the parameters of registering and defining block properties here.
+The blocks in the WDS ACF Blocks plugin use the new (WordPress 5.8 onwards) `block.json` method of registration. This has been supported since ACF 6.0. Learn more details around the parameters of registering and defining block properties below.
 
 ## Block Features
 
@@ -89,6 +89,67 @@ Now that you've built your block, WordPress will add it as a block to be used wi
 
 This also allows for a huge benefit in performance, along with the obvious benefit of separation of concerns.
 
+### The Block Name
+
+```
+"name": "abs/accordion",
+```
+
+The importance of this is that every block will need to be namespaced. In this example, the name is written as `"name": "namespace/blockname"`. Our namespace is `abs` (for ACF Block Starter); the name of this block is `accordion`. You can technically leave off the namespace, and ACF will automatically use the `acf` namespace instead. In the interest of best practices, we opted to define our own namespace here - it should be updated, along with the namespace throughout the plugin - if you are using it in a production environment.
+
+### ACF Attributes
+
+```
+"acf": {
+	"mode": "auto",
+	"renderTemplate": "accordion.php"
+},
+```
+
+**Mode**
+This option let you specify how you'd like the block to display when it is added to Gutenberg.
+
+Your options are: `preview`, `edit`, `auto`.
+
+**Render Template**
+`renderTemplate` tells WordPress which file to render this block with. As the file is inside the same folder (in this case) as `block.json`, no path is required.
+
+### Supports
+
+```
+"supports": {
+	"align": false,
+	"anchor": true,
+	"color": true,
+	"customClassName": true,
+	"jsx": true
+},
+```
+
+**align**
+
+Align should be left as `false`. Even if removed, this property is occasionally not respected by WordPress and the alignment control will display. The `.alignwide`, `.alignfull`, etc classes are not functional on the blocks within the WDS ACF Blocks plugin as we are manually defining the block alignment in SCSS.
+
+**anchor**
+
+This allows you to specify if you'd like your block to support the `anchor` field, enabling you to define a custom ID for that block.
+[WP Docs](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/#anchor)
+
+**color**
+
+This allows you to specify if you'd like your block to support the `color` block controls, enabling background color and text color options. The colors will be pulled from the defined colors in `theme.json`.
+[WP Docs](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/#color)
+
+**customClassName**
+
+This allows you to specify if you'd like your block to support the `customClassName` block field, allowing a user to add custom classes to the block in the Gutenberg editor.
+[WP Docs](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/#customclassname)
+
+**jsx**
+
+This allows the `<InnerBlocks />` Component to function inside Gutenberg. If this is disabled, Inner Blocks will stop functioning for this block.
+[WP Docs](https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/nested-blocks-inner-blocks/)
+
 ### Styles and Scripts
 
 ```
@@ -106,7 +167,7 @@ For example, `"editorStyle": "file:./editor.css"` will **only** load in the Word
 
 Adding a custom block category is as easy as hooking into `block_categories_all` ([introduced in WordPress 5.8](https://developer.wordpress.org/reference/hooks/block_categories_all/)). By doing so, we can define a custom category in `block.json` so we can keep our blocks stored away in their own drawer in the Block Menu.
 
-The block category is registered in `/inc/helpers/register-block-category.php`; the code is displayed below.
+The block category is registered in `/inc/helpers/register-block-category.php; the code is displayed below.
 
 ```
 <?php
@@ -137,18 +198,35 @@ Choosing that category is as simple as adding that newly-defined category to you
 "category": "WDS",
 ```
 
-You can revert to the default by setting it to `"category": "theme",` if you prefer.
+You can revert to the default by setting it to `"category": "theme",` if you prefer, or update it to use your own category name.
 
 ## Block Details
 
+**Inner Blocks:** All of these blocks support `<InnerBlocks />`, which will appear (by default) above the Block elements themselves. The `core/heading` and `core/paragraph` blocks are allowed as `<InnerBlocks />`. The allowed Inner Blocks and the location of them is customizable to your liking.
+
 ### Accordion
 
-The Accordion Block allows for adding several accordion items to a block to be displayed in a single column. By default, only one accordion item can be opened at a time.
+The Accordion Block allows for adding several accordion items to a block to be displayed in a single column. Inner Blocks are supported.
+
+### Cards Repeater
+
+The Cards Repeater Block uses a repeater to allow you to add as many cards as you wish to a block. The Elements supported for each card are:
+
+- Image
+- Eyebrow
+- Heading
+- Meta
+- Content
+- Button
 
 ### Carousel
 
-The Carousel Block can do everything the Hero can, plus you can create up to 12 slides in a carousel.
+The Carousel Block allows you to create up to 12 slides in a carousel. This uses [Swiper](https://swiperjs.com) under the hood.
+
+### Logo Grid
+
+The Logo Grid Block allows you to add as many logos as you wish to be displayed in a grid.
 
 ### Side-by-Side
 
-The Fifty/Fifty Block allows you to create three different combinations of layouts. Media + Text. Text + Media. Or Text + Text via a WYSIWYG editor and media upload field.
+The Side-by-Side Block allows you to create three different combinations of layouts. Media + Text. Text + Media. Or Text + Text via a WYSIWYG editor and media upload field.
