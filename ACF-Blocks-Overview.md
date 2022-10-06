@@ -223,9 +223,23 @@ The Cards Repeater Block uses a repeater to allow you to add as many cards as yo
 
 The Carousel Block allows you to create up to 12 slides in a carousel. This uses [Swiper](https://swiperjs.com) under the hood.
 
+Each Carousel Slide uses the `carousel-slide` module. This module is expecting the following fields, which will be passed down to the corresponding elements:
+
+- Image
+- Eyebrow
+- Heading
+- Content
+- Button
+
+The overlay is handled by the `overlay` field at the top level; it will apply to all slides in the carousel, if set.
+
 ### Logo Grid
 
-The Logo Grid Block allows you to add as many logos as you wish to be displayed in a grid.
+The Logo Grid Block allows you to add as many logos as you wish - they will be displayed in a grid.
+
+### Quotes
+
+The Quotes Block allows you to add as many quotes as you wish - they will be displayed stacked.
 
 ### Side-by-Side
 
