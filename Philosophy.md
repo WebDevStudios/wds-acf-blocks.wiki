@@ -6,6 +6,7 @@ This method was adopted in order to accomplish the following:
 
 - eliminate inconsistencies among different members of a team working on the same project
 - formalize a method by which blocks are built, structured, and rendered - and by proxy, how their internal DOM structure is rendered
+- simplifies development by encapsulating all development within a constrained set of methods and functions
 - introduce a naming convention by which all future block development would ahdere to
 - encapsulate all enqueued block files into a single location
 - by virute of the above goals, this would hopefully speed up development while, at the same time, making it easier to build blocks quickly with more consistency and less overlap
@@ -25,10 +26,20 @@ Blocks are the building block ;) of this system. They are somewhat analagous to 
 - it defines the classes for the block, including any applied within Gutenberg
 - it adds an ID from the Gutenberg input field, if set
   - the Classes and ID are subsequently automatically inlined as an attribute string into the `<section>`, which is typically the block's root DOM element
-- it determines what Inner Blocks are allowed and where
+- it determines which Inner Blocks are allowed and where they are rendered
 - it retrieves the associated ACF Fields and adds them to a block array
   - it then passes this array down to whichever modules or elements it uses to render the block
 
 ## Modules
 
+Modules are nothing more than a collection of elements. They are analagous to Molecules in Atomic Design, but with a slightly expanded scope. Their primary reason for being is to speed up development by clustering a group of elements together.
+
+A module will accept an array from the block and pass those values down to a collection of elements, which then will render them. The module also provides a means of wrapping a group of elements, as needed.
+
+A module shouldn't have logic - for example, a card module would render many elements, one after another. You could use logic to reorder these elements dynamically, but it is much simpler and faster to simply copy and paste the module to display the elements in a different order.
+
+The lack of logic also adheres strongly to the core philosophy of simplifying development.
+
 ## Elements
+
+Elements are analagous to Atoms in Atomic Design. In most cases, they render (as you would expect) a DOM element, nothing more. They accept values as an arrya passed down from a Block or Module and render those values to the screen. Again, Elements should use very little logic in order to adhere to the principle of simplicity.
