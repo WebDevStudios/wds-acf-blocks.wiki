@@ -42,4 +42,4 @@ The lack of logic also adheres strongly to the core philosophy of simplifying de
 
 ## Elements
 
-Elements are analagous to Atoms in Atomic Design. In most cases, they render (as you would expect) a DOM element, nothing more. They accept values as an arrya passed down from a Block or Module and render those values to the screen. Again, Elements should use very little logic in order to adhere to the principle of simplicity.
+Elements are analagous to Atoms in Atomic Design. In most cases, they render (as you would expect) a DOM element, nothing more. They accept values as an array passed down from a Block or Module and render those values to the screen. Again, Elements should use very little logic in order to adhere to the principle of simplicity.
