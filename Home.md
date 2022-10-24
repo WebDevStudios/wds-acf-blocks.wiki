@@ -1,17 +1,18 @@
-WDS ACF Blocks
-===
+# WDS ACF Blocks
+
 With the advent of Gutenberg in WordPress, Advanced Custom Fields stepped up to help make the process of creating custom blocks easier and faster. This plugin creates a set of custom blocks with basic styles for you to customize in your theme.
 
 This plugin includes the following blocks:
-- Accordion
-- Call To Action
-- Carousel
-- Fifty/Fifty
-- Hero
-- Recent Posts
-- Related Posts
 
-WDS ACF Blocks is bundled with a [Style Lint](https://stylelint.io/), [ESLint](https://eslint.org/), and [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer) linting rulesets – plus, it passes both WCAG 2.1AA and Section 508 standards out of the box.
+- Accordion
+- Cards (Repeater)
+- Carousel
+- Logo Grid
+- Quotes
+- Side-by-Side
+- Tabs
+
+WDS ACF Blocks is bundled with [Style Lint](https://stylelint.io/), [ESLint](https://eslint.org/), and [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer) linting rulesets – plus, it passes both WCAG 2.1AA and Section 508 standards out of the box. This plugin uses WP Scripts to handle the build process for the blocks. It uses
 
 To better manage ACF Field Groups, the plugin supports [synchronized JSON](https://www.advancedcustomfields.com/resources/synchronized-json/) for Advanced Custom Fields.
 
@@ -22,6 +23,18 @@ To better manage ACF Field Groups, the plugin supports [synchronized JSON](https
 ### Prerequisites
 
 Because the plugin compiles and bundles assets via NPM scripts, basic knowledge of the command line and the following dependencies are required: [Node LTS](https://nodejs.org) and NPM.
+
+#### IMPORTANT
+
+This plugin relies entirely on Advanced Custom Fields _Pro_ for WordPress. The Pro version is _required_, along with a version _greater_ than 6.0 - it will not work with any ACF 5.x version. Additonally, while the WebDevStudios theme wd_s is _not_ required, it is highly recommended to get started with this plugin.
+
+## Who this plugin is for
+
+It is important to be aware of who this plugin is designed for - this is squarely aimed at developers who want to **use it as a starter** to scaffold out a lot of blocks _quickly_ for a project. This is ideal for that case, but it is entirely dependant on your ability to build scaffold them all yourself, along with the styling.
+
+This is **not a 'drop in', do-it-all plugin for your next blog** - you'll have to understand PHP, JS, SCSS (and probably a good amount of Tailwind), and a complex build process to use this plugin.
+
+The good news is that this plugin was designed to drastically speed up your workflow, keep your blocks consistent and keep your code DRY. If you're a developer - or a small team of developers - this plugin is for you.
 
 ## Installation
 
@@ -43,11 +56,15 @@ From the command line, type any of the following to perform an action:
 
 `npm run build` - Compile and build all assets .
 
-`npm run start` - Automatically handle changes to Global and Block level CSS and JS.
+`npm run start` - Automatically compile the SCSS & Tailwind to CSS; minifies the JS. This will also
 
-### Building the blocks 
-The build directory for the blocks are ignored and not being tracked by git. 
-Make sure you push the build folder to your site with the help of CD/CI pipelines or manually because the blocks will not work without the build folder.
+## Getting Started
+
+Start by doing a find and replace within the plugin to update the namespace and functioon prefix. Currently, this is set to `abs` (*A*CF *B*lock *S*tarter). The namespace and prefix need to match or you will get linting errors. Be careful when doing this as "abs" is also matched within the words `absolute`, `tabs`, `abstract`, etc.
+
+The safest method is to do a search for `\abs` and `$abs_` and replace those with your new namespace.
+
+We are additionally using a `CompanyName\ProjectName` style namespace - in our case, `WebDevStudios\abs`. To maintain consistency, you should consider using a similar structure - ie: `AcmeWidgets\acme`.
 
 ## Contributing and Support
 
