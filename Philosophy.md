@@ -43,3 +43,41 @@ The lack of logic also adheres strongly to the core philosophy of simplifying de
 ## Elements
 
 Elements are analagous to Atoms in Atomic Design. In most cases, they render (as you would expect) a DOM element, nothing more. They accept values as an array passed down from a Block or Module and render those values to the screen. Again, Elements should use very little logic in order to adhere to the principle of simplicity.
+
+## Build your own, use them in your theme!
+
+If a Module or an Element is missing - build your own! For example, you may need a Breadcrumb Module (a collection of anchors, maybe) or an `<hr>` Element - go ahead and build it!
+
+### Theme use
+
+You can use the `print_element`, `print_module`, or `print_block` functions within your theme. In order to use those functions, you'll have to know the "shape" of the array for the fields.
+
+Example Usage in a template part in wd_s or another theme.
+
+Add to the top of your file:
+`use function WebDevStudios\abs\print_block;`
+
+```
+// Prints a Call to Action Block.
+if ( function_exists( 'WebDevStudios\abs\print_block' ) ) :
+  print_block(
+    'call-to-action',
+    [
+      'allowed_innerblocks' => [],
+      'fields'              => [
+          'eyebrow'     => 'CTA Eyebrow text',
+          'heading'     => 'CTA Heading text',
+          'content'     => '<p>Lorem ipsum dolor sit amet.</p>',
+          'button_args' => [
+            'button' => [
+              'title'  => 'CTA Button Text',
+              'url'    => 'https://webdevstudios.com',
+              'target' => '',
+            ],
+          ],
+          'layout' => 'center',
+      ],
+    ]
+  );
+endif;
+```
