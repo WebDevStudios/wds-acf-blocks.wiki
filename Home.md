@@ -26,7 +26,7 @@ Because the plugin compiles and bundles assets via NPM scripts, basic knowledge 
 
 #### IMPORTANT
 
-This plugin relies entirely on Advanced Custom Fields _Pro_ for WordPress. The Pro version is _required_, along with a version _greater_ than 6.0 - it will not work with any ACF 5.x version. Additonally, while the WebDevStudios theme wd_s is *not* required, it is highly recommended to get started with this plugin.
+This plugin relies entirely on Advanced Custom Fields _Pro_ for WordPress. The Pro version is _required_, along with a version _greater_ than 6.0 - it will not work with any ACF 5.x version. Additonally, while the WebDevStudios theme wd_s is _not_ required, it is highly recommended to get started with this plugin.
 
 ## Who this plugin is for
 
@@ -57,6 +57,14 @@ From the command line, type any of the following to perform an action:
 `npm run build` - Compile and build all assets .
 
 `npm run start` - Automatically compile the SCSS & Tailwind to CSS; minifies the JS. This will also
+
+## Getting Started
+
+Start by doing a find and replace within the plugin to update the namespace and functioon prefix. Currently, this is set to `abs` (*A*CF *B*lock *S*tarter). The namespace and prefix need to match or you will get linting errors. Be careful when doing this as "abs" is also matched within the words `absolute`, `tabs`, `abstract`, etc.
+
+The safest method is to do a search for `\abs` and `$abs_` and replace those with your new namespace.
+
+We are additionally using a `CompanyName\ProjectName` style namespace - in our case, `WebDevStudios\abs`. To maintain consistency, you should consider using a similar structure - ie: `AcmeWidgets\acme`.
 
 ## Contributing and Support
 
