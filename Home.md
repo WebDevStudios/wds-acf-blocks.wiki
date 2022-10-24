@@ -28,7 +28,7 @@ Because the plugin compiles and bundles assets via NPM scripts, basic knowledge 
 1. From the command line, change directories to your new theme directory:
 
 ```bash
-cd /plugin/wds-acf-gutenberg
+cd /plugin/wds-acf-blocks
 ```
 
 2. Install plugin dependencies and trigger an initial build:
@@ -43,7 +43,11 @@ From the command line, type any of the following to perform an action:
 
 `npm run build` - Compile and build all assets .
 
-`npm run watch` - Automatically handle changes to CSS, JS, SVGs, and image sprites.
+`npm run start` - Automatically handle changes to Global and Block level CSS and JS.
+
+### Building the blocks 
+The build directory for the blocks are ignored and not being tracked by git. 
+Make sure you push the build folder to your site with the help of CD/CI pipelines or manually because the blocks will not work without the build folder.
 
 ## Contributing and Support
 
