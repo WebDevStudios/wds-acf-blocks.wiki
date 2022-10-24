@@ -2,10 +2,9 @@
 
 Elements are the smallest componets on the atomic level designs. They are rendered by the `print_element()` function. They are the building blocks of the modules and blocks.
 
+## Anchor Element
 
-# Anchor Element
-
-The anchor element is a simple link that can be used to link to another page or section on the same page. 
+The anchor element is a simple link that can be used to link to another page or section on the same page.
 It can be used in the following ways:
 
 ```php
@@ -21,7 +20,7 @@ print_element( 'anchor', [
 
 ## Badge Element
 
-The badge element is made up of simple html elemets that can be used to display a label or status. 
+The badge element is made up of simple html elemets that can be used to display a label or status.
 It can be used in the following ways:
 
 ```php
@@ -39,10 +38,9 @@ print_element( 'badge', [
 ?>
 ```
 
-
 ## Blockquote Element
 
-The blockquote element is made up of simple html elemets that can be used to display a quote. 
+The blockquote element is made up of simple html elemets that can be used to display a quote.
 It can be used in the following ways:
 
 ```php
@@ -58,7 +56,7 @@ print_element( 'blockquote', [
 
 ## Button Element
 
-The button element is a simple button that can be used to display a button. 
+The button element is a simple button that can be used to display a button.
 It can be used in the following ways:
 
 ```php
@@ -85,7 +83,7 @@ print_element( 'button', [
 
 ## Content Element
 
-The content element is a simple element that can be used to display content. 
+The content element is a simple element that can be used to display content.
 It can be used in the following ways:
 
 ```php
@@ -114,7 +112,7 @@ print_element( 'eyebrow', [
 
 ## Heading Element
 
-The heading element is a simple html element that can be used to display a heading. You can define the heading level by passing the `level` parameter. 
+The heading element is a simple html element that can be used to display a heading. You can define the heading level by passing the `level` parameter.
 It can be used in the following ways:
 
 ```php
@@ -181,7 +179,7 @@ print_element( 'input', [
 
 ## Label Element
 
-The label element is a simple element that can be used to display a label. 
+The label element is a simple element that can be used to display a label.
 It can be used in the following ways:
 
 ```php
@@ -230,7 +228,7 @@ print_element( 'select', [
 
 ## TextArea Element
 
-The textarea element is a simple element that can be used to display a textarea field. 
+The textarea element is a simple element that can be used to display a textarea field.
 It can be used in the following ways:
 
 ```php
@@ -246,5 +244,3 @@ print_element( 'textarea', [
 ] );
 ?>
 ```
-
-

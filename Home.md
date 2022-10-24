@@ -55,9 +55,9 @@ npm i
 
 From the command line, type any of the following to perform an action:
 
-`npm run build` - Compile and build all assets .
+`npm run build` - Compile and build all assets.
 
-`npm run start` - Automatically compile the SCSS & Tailwind to CSS; minifies the JS. This will also
+`npm run start` - Automatically compile the SCSS & Tailwind to CSS; minifies the JS. This will also build all the blocks using WP Scripts.
 
 ## Getting Started
 
