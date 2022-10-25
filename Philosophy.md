@@ -50,9 +50,9 @@ If a Module or an Element is missing - build your own! For example, you may need
 
 ### Theme use
 
-You can use the `print_element`, `print_module`, or `print_block` functions within your theme. In order to use those functions, you'll have to know the "shape" of the array for the fields.
+You can use the `print_element`, `print_module`, or `print_block` functions within the theme. In order to use those functions, you'll have to know the "shape" of the array for the fields.
 
-Example Usage in a template part in wd_s or another theme.
+Example Usage in a template part.
 
 Add to the top of your file:
 `use function WebDevStudios\abs\print_block;`
