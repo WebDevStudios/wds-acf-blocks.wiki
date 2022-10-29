@@ -1,1 +1,1 @@
-[For more detailed documentation, go here](https://github.com/WebDevStudios/wds-acf-blocks/tree/main/documentation/Home.md).
+Start with the [Readme](https://github.com/WebDevStudios/wds-acf-blocks#readme). Once you have everything installed, [go here for more detailed documentation](https://github.com/WebDevStudios/wds-acf-blocks/tree/main/documentation/Home.md).
